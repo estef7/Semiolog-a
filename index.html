@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz de Medicina</title>
+<style>
+body {
+  font-family: Arial;
+  background: #eef2f7;
+  padding: 25px;
+}
+main {
+  background: white;
+  max-width: 600px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 15px;
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+button:hover { background: #dceafe; }
+</style>
+</head>
+<body>
+<main>
+<h1>Quiz de Medicina 🩺</h1>
+<p id="progress"></p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="feedback"></p>
+<button onclick="nextQuestion()" id="next">
+Siguiente pregunta
+</button>
+<p id="score"></p>
+</main>
+
+<script>
+const questions = [
+ {
+  q: "¿Cuál es la unidad funcional del riñón?",
+  options: ["Nefrona", "Alvéolo", "Hepatocito", "Neurona"],
+  answer: 0
+ },
+ {
+  q: "¿Qué órgano produce la insulina?",
+  options: ["Hígado", "Páncreas", "Riñón", "Bazo"],
+  answer: 1
+ },
+ {
+  q: "¿Cuál es el primer ruido cardíaco?",
+  options: ["S2", "S3", "S1", "S4"],
+  answer: 2
+ }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function showQuestion() {
+ answered = false;
+ const q = questions[current];
+ document.getElementById("progress").textContent =
+ `Pregunta ${current + 1} de ${questions.length}`;
+ document.getElementById("question").textContent = q.q;
+ document.getElementById("feedback").textContent = "";
+ document.getElementById("options").innerHTML = "";
+
+ q.options.forEach((option, i) => {
+  const btn = document.createElement("button");
+  btn.textContent = option;
+  btn.onclick = () => checkAnswer(i);
+  document.getElementById("options").appendChild(btn);
+ });
+}
+
+function checkAnswer(i) {
+ if (answered) return;
+ answered = true;
+
+ if (i === questions[current].answer) {
+  points++;
+  document.getElementById("feedback").textContent =
+   "¡Correcto! 🎉";
+ } else {
+  document.getElementById("feedback").textContent =
+   "Incorrecto. La respuesta correcta es: " +
+   questions[current].options[questions[current].answer];
+ }
+}
+
+function nextQuestion() {
+ if (!answered) return;
+
+ current++;
+
+ if (current < questions.length) {
+  showQuestion();
+ } else {
+  document.getElementById("question").textContent =
+   "¡Cuestionario terminado!";
+  document.getElementById("options").innerHTML = "";
+  document.getElementById("progress").textContent = "";
+  document.getElementById("feedback").textContent =
+   "Tu puntuación: " + points + " de " + questions.length;
+  document.getElementById("next").style.display = "none";
+ }
+}
+
+showQuestion();
+</script>
+</body>
+</html>
